@@ -1,0 +1,166 @@
+{
+  "model_name": "Logistic Regression (scikit-learn Pipeline)",
+  "model_version": "1.0.0",
+  "trained_at_utc": "2026-12-05T07:04:09+00:00",
+  "task": "Binary risk screening (educational prototype, not a diagnostic tool)",
+  "dataset": {
+    "name": "Pima Indians Diabetes Database",
+    "source": "https://archive.ics.uci.edu/dataset/89/pima-indians-diabetes",
+    "n_records": 768,
+    "n_features": 8,
+    "target": "Outcome (1 = diabetes recorded, 0 = no diabetes recorded)",
+    "class_distribution": {
+      "0": 500,
+      "1": 268
+    }
+  },
+  "features": [
+    "Pregnancies",
+    "Glucose",
+    "BloodPressure",
+    "SkinThickness",
+    "Insulin",
+    "BMI",
+    "DiabetesPedigreeFunction",
+    "Age"
+  ],
+  "feature_labels": {
+    "Pregnancies": "Pregnancies",
+    "Glucose": "Plasma glucose (glucose tolerance test)",
+    "BloodPressure": "Diastolic blood pressure (mm Hg)",
+    "SkinThickness": "Triceps skin fold (mm)",
+    "Insulin": "2-hour serum insulin (mu U/ml)",
+    "BMI": "Body mass index",
+    "DiabetesPedigreeFunction": "Diabetes pedigree function",
+    "Age": "Age (years)"
+  },
+  "preprocessing": {
+    "sentinel_zeros_treated_as_missing": [
+      "Glucose",
+      "BloodPressure",
+      "SkinThickness",
+      "Insulin",
+      "BMI"
+    ],
+    "retained_as_valid": [
+      "Pregnancies"
+    ],
+    "imputation": "median with missing indicators",
+    "scaling": "StandardScaler",
+    "fitted_on": "training split only"
+  },
+  "split": {
+    "test_size": 0.2,
+    "random_state": 42,
+    "stratified": true,
+    "n_train": 614,
+    "n_test": 154
+  },
+  "selection": {
+    "rule": "max CV recall minus precision-gap penalty, tie-break F1 then ROC-AUC",
+    "selected_params": {
+      "model__C": "30.0",
+      "model__class_weight": "balanced",
+      "model__penalty": "l2",
+      "model__solver": "lbfgs"
+    },
+    "tuning": {
+      "best_params": {
+        "model__C": 30.0,
+        "model__class_weight": "balanced",
+        "model__penalty": "l2",
+        "model__solver": "lbfgs"
+      },
+      "cv_recall_mean": 0.7384274640088593,
+      "cv_recall_std": 0.03333609257057451,
+      "cv_precision_mean": 0.6632166746297181,
+      "cv_f1_mean": 0.697617113378388,
+      "cv_roc_auc_mean": 0.8391154485049833,
+      "cv_brier_mean": 0.1615308742769612
+    }
+  },
+  "test_metrics": {
+    "threshold": 0.5,
+    "accuracy": 0.7272727272727273,
+    "precision": 0.5967741935483871,
+    "recall": 0.6851851851851852,
+    "f1": 0.6379310344827587,
+    "roc_auc": 0.8187037037037038,
+    "brier": 0.18038512309924926,
+    "confusion_matrix": {
+      "tn": 75,
+      "fp": 25,
+      "fn": 17,
+      "tp": 37
+    },
+    "n_predicted_positive": 62
+  },
+  "calibration": {
+    "brier_score": 0.18038512309924926,
+    "roc_auc": 0.8187037037037038,
+    "expected_calibration_error_ece_10bin": 0.13757389809327275,
+    "reliability": {
+      "mean_predicted": [
+        0.0498585186992238,
+        0.10309067778018237,
+        0.15580195126439775,
+        0.2202301193657704,
+        0.3391041013032512,
+        0.4527262763125584,
+        0.5839518654188881,
+        0.7512766511300677,
+        0.8735000663000655,
+        0.9515164698427356
+      ],
+      "fraction_positive": [
+        0.0625,
+        0.0,
+        0.0,
+        0.25,
+        0.3333333333333333,
+        0.4666666666666667,
+        0.5,
+        0.4,
+        0.7333333333333333,
+        0.75
+      ]
+    }
+  },
+  "explainability": {
+    "permutation_importance": {
+      "Glucose": 0.152351851851852,
+      "BMI": 0.03354938271604949,
+      "Pregnancies": 0.028598765432098893,
+      "DiabetesPedigreeFunction": 0.013290123456790226,
+      "Insulin": 0.010580246913580367,
+      "BloodPressure": 0.009006172839506273,
+      "Age": 0.0069259259259260315,
+      "SkinThickness": -0.0022962962962961853
+    },
+    "shap_mean_abs": {
+      "Glucose": 1.0518392139400072,
+      "BMI": 0.6140043574393058,
+      "Pregnancies": 0.3339049921423493,
+      "DiabetesPedigreeFunction": 0.23842245336425566,
+      "missingindicator_Insulin": 0.20606348859001,
+      "Age": 0.1563847165416882,
+      "missingindicator_BloodPressure": 0.1187999542253321,
+      "missingindicator_SkinThickness": 0.10649878601425297,
+      "BloodPressure": 0.02114231406544761,
+      "Insulin": 0.014647668855355183,
+      "missingindicator_BMI": 0.010282955197261315,
+      "missingindicator_Glucose": 0.003777545835335088,
+      "SkinThickness": 0.0014913225950503178
+    },
+    "note": "Association, not causation."
+  },
+  "limitations": [
+    "Single population: women of Pima Indian heritage aged 21+ in Arizona.",
+    "Small dataset (n=768); test set only 154 records, so metrics are uncertain.",
+    "Sentinel-zero encoding is a data convention, not a measured fact.",
+    "Model does not include gender, family history, or lifestyle inputs.",
+    "Not validated for clinical use; does not replace laboratory testing."
+  ],
+  "disclaimer": "Educational risk-screening prototype. Not a medical device.",
+  "predictions_made": false
+}

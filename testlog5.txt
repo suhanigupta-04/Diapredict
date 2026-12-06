@@ -1,0 +1,2 @@
+/usr/bin/bash: line 1: ...venvScriptspython.exe: command not found
+EXIT=127

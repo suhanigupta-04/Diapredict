@@ -1,0 +1,120 @@
+@import "tailwindcss";
+
+/*
+ * DiaPredict design system.
+ *
+ * Palette, typography and spacing follow the healthcare brief:
+ *   Primary   #1769AA   Dark navy #153B59   Secondary blue #EAF3FA
+ *   Background #F7F9FC  Text #263746        Muted #718096  Border #E2E8F0
+ *
+ * Everything below is referenced by at least one class in src/, so Tailwind
+ * keeps it in the build (unused utilities are tree-shaken).
+ */
+
+@theme {
+  /* Brand colours */
+  --color-navy: #153b59;
+  --color-muted: #718096;
+  --color-primary: #1769aa;
+  --color-primary-dark: #125483;
+  --color-primary-soft: #eaf3fa;
+  --color-secondary: #f4f8fb;
+  --color-surface: #f7f9fc;
+  --color-text: #263746;
+  --color-border: #e2e8f0;
+  --color-accent: #b45309;
+  --color-accent-soft: #fff8ee;
+  --color-success: #166534;
+  --color-danger: #b42318;
+  --color-danger-soft: #fef3f2;
+
+  /* Radii */
+  --radius-xs: 6px;
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 18px;
+
+  /* Type */
+  --font-sans: "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI",
+    Arial, sans-serif;
+
+  /* Shadows */
+  --shadow-card: 0 1px 2px rgba(21, 59, 89, 0.04), 0 8px 24px -12px rgba(21, 59, 89, 0.14);
+}
+
+:root {
+  color-scheme: light;
+  font-family: var(--font-sans);
+  color: var(--color-text);
+  background-color: var(--color-surface);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+html,
+body,
+#root {
+  min-height: 100%;
+}
+
+body {
+  background-color: var(--color-surface);
+  color: var(--color-text);
+  font-size: 0.9375rem;
+  line-height: 1.6;
+}
+
+/* Links are deliberately not underlined by default; the visible hover state
+ * below plus focus rings carry the affordance. */
+a {
+  color: var(--color-primary);
+}
+
+::selection {
+  background-color: color-mix(in srgb, var(--color-primary) 22%, transparent);
+}
+
+/* Accessible focus rings for keyboard users (survives component-level focus). */
+:focus-visible {
+  outline: 3px solid var(--color-primary);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+/* Flat, predictable form controls. */
+input[type="number"]::-webkit-outer-spin-button,
+input[type="number"]::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+
+input[type="number"] {
+  -moz-appearance: textfield;
+  appearance: textfield;
+}
+
+/*
+ * The probability track used by the result gauge. Gradient stops are placed
+ * manually so a single linear-gradient stays legible at every width.
+ */
+.gauge-track {
+  background: linear-gradient(
+    90deg,
+    #dbeafe 0%,
+    #93c5fd 45%,
+    #fbbf24 72%,
+    #f59e0b 88%,
+    #dc2626 100%
+  );
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}

@@ -1,0 +1,45 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+env/
+*.egg-info/
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Jupyter
+.ipynb_checkpoints/
+
+# Local environment / secrets
+.env
+.env.local
+
+# ML artefacts: model files are often large, so they are not committed.
+# model_metadata.json is committed so the API can report provenance.
+models/*.pkl
+models/*.joblib
+
+# Analysis outputs: regenerable. Keep the dataset itself, which is tiny.
+ml/outputs/
+
+# SQLite databases (runtime data only; never commit).
+backend/*.db
+backend/test_*.db
+backend/*.db-journal
+
+# Data downloads that may be replaced
+ml/dataset/*.zip
+
+# Node / frontend
+node_modules/
+dist/
+build/
+.vite/
+
+# Editors and OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
